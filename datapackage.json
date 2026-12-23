@@ -1,0 +1,719 @@
+{
+  "name": "merchant-fleet-by-flag",
+  "title": "World Merchant Fleet by Flag of Registration",
+  "description": "How much the world's merchant ships can carry, by the country where they are registered and kind of ship, since 1980. Three flags, Liberia, Panama and the Marshall Islands, now have 44% of the total.",
+  "keywords": [
+    "merchant fleet by country",
+    "flag of registration",
+    "flags of convenience",
+    "ship registry by country",
+    "world fleet deadweight tonnage",
+    "largest shipping registries",
+    "number of ships by country",
+    "oil tankers",
+    "container ships",
+    "UNCTAD"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-3.0",
+      "path": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "title": "Creative Commons Attribution 3.0 IGO"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UNCTAD Data Hub, Merchant fleet by flag of registration and by type of ship (US.MerchantFleet)",
+      "path": "https://unctadstat.unctad.org/datacentre/dataviewer/US.MerchantFleet"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "merchant-fleet": {
+          "minRows": 39000,
+          "key": [
+            "code",
+            "year",
+            "ship_type"
+          ],
+          "maxKeyLoss": 0.01
+        },
+        "world-fleet": {
+          "minRows": 282,
+          "key": [
+            "year",
+            "ship_type"
+          ]
+        },
+        "largest-flags": {
+          "minRows": 800,
+          "key": [
+            "code",
+            "year"
+          ],
+          "maxKeyLoss": 0.06
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/merchant-fleet.csv",
+      "name": "merchant-fleet",
+      "title": "Merchant fleet by flag, year and kind of ship",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Country or territory where the ships are registered.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "UNCTAD's code, which is the UN's three-digit country code. Keep it as text: some start with 0.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Figures are for the beginning of the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ship_type",
+            "type": "string",
+            "description": "Kind of ship. 'All ships' is the total of the other five.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All ships",
+                "Oil tankers",
+                "Bulk carriers",
+                "General cargo ships",
+                "Container ships",
+                "Other ships"
+              ]
+            }
+          },
+          {
+            "name": "deadweight_tonnes",
+            "type": "integer",
+            "description": "How much the ships can carry, in dead-weight tonnes: the weight of cargo, fuel, water, stores and crew. 0 means UNCTAD reports none.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_world_percent",
+            "type": "number",
+            "description": "The flag's share of the world's dead-weight tonnes of that kind of ship, in percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "ships",
+            "type": "integer",
+            "description": "Number of ships of 100 gross tons and above. Blank before 2011.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "gross_tonnage",
+            "type": "integer",
+            "description": "The ships' total size in gross tons, a measure of the space inside them, not of weight. Blank before 2011.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "average_age_years",
+            "type": "number",
+            "description": "Average age of the ships, in years. Blank before 2011 and where there are no ships."
+          },
+          {
+            "name": "break_in_series",
+            "type": "string",
+            "description": "yes where UNCTAD marks a break: don't compare with the year before. The 2011 change of source affects every flag and isn't marked here.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          }
+        ],
+        "primaryKey": [
+          "code",
+          "year",
+          "ship_type"
+        ]
+      }
+    },
+    {
+      "path": "data/world-fleet.csv",
+      "name": "world-fleet",
+      "title": "World merchant fleet by year and kind of ship",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Figures are for the beginning of the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ship_type",
+            "type": "string",
+            "description": "Kind of ship. 'All ships' is the total of the other five.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All ships",
+                "Oil tankers",
+                "Bulk carriers",
+                "General cargo ships",
+                "Container ships",
+                "Other ships"
+              ]
+            }
+          },
+          {
+            "name": "deadweight_tonnes",
+            "type": "integer",
+            "description": "How much the ships can carry, in dead-weight tonnes.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_fleet_percent",
+            "type": "number",
+            "description": "Share of the world fleet's dead-weight tonnes, in percent, worked out by DataHub.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "ships",
+            "type": "integer",
+            "description": "Number of ships of 100 gross tons and above. Blank before 2011."
+          },
+          {
+            "name": "gross_tonnage",
+            "type": "integer",
+            "description": "The ships' total size in gross tons. Blank before 2011."
+          },
+          {
+            "name": "average_age_years",
+            "type": "number",
+            "description": "Average age of the ships, in years. Blank before 2011."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "ship_type"
+        ]
+      }
+    },
+    {
+      "path": "data/largest-flags.csv",
+      "name": "largest-flags",
+      "title": "The largest flags by year, all ships",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Country or territory where the ships are registered.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "UNCTAD's code, which is the UN's three-digit country code. Keep it as text: some start with 0.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Figures are for the beginning of the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "deadweight_tonnes",
+            "type": "integer",
+            "description": "How much the flag's ships can carry, in dead-weight tonnes.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_world_percent",
+            "type": "number",
+            "description": "Share of the world fleet's dead-weight tonnes, in percent."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Place among all flags that year, by dead-weight tonnes. 1 is the largest. Ships without a specified flag are not ranked.",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "primaryKey": [
+          "code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "flags-share",
+      "title": "Three flags now register 44% of the world's shipping capacity. Four old shipping nations fell from 32% to 5%",
+      "description": "Share of the world fleet's carrying capacity, in dead-weight tonnes, by where ships are registered. That isn't who owns them. The Marshall Islands has figures of its own only from 2002, when the American fleet drops by a similar amount. The source of the figures changed in 2011.",
+      "resources": [
+        "largest-flags"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "bottom": 5,
+          "right": 150
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_world_percent)",
+            "as": "pc"
+          },
+          {
+            "filter": "datum.flag === 'Liberia' || datum.flag === 'Panama' || datum.flag === 'Marshall Islands' || datum.flag === 'Japan' || datum.flag === 'Greece' || datum.flag === 'United Kingdom' || datum.flag === 'Norway'"
+          },
+          {
+            "calculate": "(datum.flag === 'Liberia' || datum.flag === 'Panama' || datum.flag === 'Marshall Islands') ? 'three' : 'four'",
+            "as": "grp"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "pc",
+                "as": "share"
+              }
+            ],
+            "groupby": [
+              "yr",
+              "grp"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "maxyr"
+              }
+            ],
+            "frame": [
+              null,
+              null
+            ]
+          },
+          {
+            "calculate": "datum.grp === 'three' ? ['Liberia, Panama and', 'the Marshall Islands ' + format(datum.share, '.0f') + '%'] : ['Japan, Greece, UK', 'and Norway ' + format(datum.share, '.0f') + '%']",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.grp === 'three' ? 'Liberia, Panama and the Marshall Islands' : 'Japan, Greece, United Kingdom and Norway'",
+            "as": "who"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "zero": false,
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share of world shipping capacity (%)",
+            "scale": {
+              "domain": [
+                0,
+                50
+              ]
+            },
+            "axis": {
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "color": {
+                "field": "grp",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "three",
+                    "four"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827"
+                  ]
+                },
+                "legend": null
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "who",
+                  "title": "Flags"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "share",
+                  "type": "quantitative",
+                  "title": "Share of world (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.maxyr && datum.grp === 'three'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.maxyr && datum.grp === 'four'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ship-types",
+      "title": "Oil tankers were half the world's shipping capacity in 1980. Now they are just over a quarter",
+      "description": "Share of the world fleet's carrying capacity by kind of ship, in dead-weight tonnes. Bulk carriers, which move ore, coal and grain, have led every year since 2009. Container ships went from 2% to 15%. UNCTAD changed its source of figures in 2011, so part of the jump that year may be a change in counting.",
+      "resources": [
+        "world-fleet"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "bottom": 5,
+          "right": 130
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_fleet_percent)",
+            "as": "share"
+          },
+          {
+            "filter": "datum.ship_type !== 'All ships'"
+          },
+          {
+            "window": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "maxyr"
+              }
+            ],
+            "frame": [
+              null,
+              null
+            ]
+          },
+          {
+            "calculate": "datum.ship_type + ' ' + format(datum.share, '.0f') + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "zero": false,
+              "nice": false
+            },
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Share of world shipping capacity (%)",
+            "scale": {
+              "domain": [
+                0,
+                55
+              ]
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          }
+        },
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2011 && datum.ship_type === 'Oil tankers'"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "y": {
+                "value": 0
+              },
+              "y2": {
+                "value": "height"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 2011 && datum.ship_type === 'Oil tankers'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 11,
+              "color": "#6b7280",
+              "text": "New source from 2011"
+            },
+            "encoding": {
+              "y": {
+                "value": 10
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "color": {
+                "field": "ship_type",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Oil tankers",
+                    "Bulk carriers",
+                    "Container ships",
+                    "Other ships",
+                    "General cargo ships"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#111827",
+                    "#6b7280",
+                    "#b6bcc6",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "ship_type",
+                  "title": "Kind of ship"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "share",
+                  "type": "quantitative",
+                  "title": "Share of world (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.maxyr"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 12,
+              "fontWeight": 600
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "condition": [
+                  {
+                    "test": "datum.ship_type === 'Oil tankers'",
+                    "value": "#2563eb"
+                  },
+                  {
+                    "test": "datum.ship_type === 'Bulk carriers'",
+                    "value": "#111827"
+                  }
+                ],
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

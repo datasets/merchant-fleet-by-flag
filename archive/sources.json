@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "US_MerchantFleet.csv.7z",
+      "url": "https://unctadstat-api.unctad.org/bulkdownload/US.MerchantFleet/US_MerchantFleet",
+      "bytes": 926551,
+      "sha256": "cc6f477dbd47cd50e7d6c3bee3435577f940c9a5a46be73f14106cfed8a16a88"
+    },
+    {
+      "name": "US_MerchantFleet.csv",
+      "from": "US_MerchantFleet.csv.7z",
+      "keptAs": "US_MerchantFleet.csv.gz",
+      "bytes": 9569562,
+      "sha256": "4946c382263243fafa8adf112519d16fdd30390fe25995f5840cf642044e269c"
+    }
+  ]
+}
