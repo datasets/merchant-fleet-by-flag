@@ -117,7 +117,7 @@
           {
             "name": "deadweight_tonnes",
             "type": "integer",
-            "description": "How much the ships can carry, in dead-weight tonnes: the weight of cargo, fuel, water, stores and crew. 0 means UNCTAD reports none.",
+            "description": "How much the ships can carry, in dead-weight tonnes: the weight of cargo, fuel, water, stores and crew. 0 means UNCTAD reports none. The UK's five kinds of ship for 2006 add up to 2 million tonnes more than its total.",
             "constraints": {
               "required": true,
               "minimum": 0
@@ -313,8 +313,8 @@
   "views": [
     {
       "name": "flags-share",
-      "title": "Three flags now register 44% of the world's shipping capacity. Four old shipping nations fell from 32% to 5%",
-      "description": "Share of the world fleet's carrying capacity, in dead-weight tonnes, by where ships are registered. That isn't who owns them. The Marshall Islands has figures of its own only from 2002, when the American fleet drops by a similar amount. The source of the figures changed in 2011.",
+      "title": "Three flags now register 44% of the world's shipping capacity. The flags of Japan, Greece, the UK and Norway fell from 32% to 5%",
+      "description": "Share of the world fleet's carrying capacity, in dead-weight tonnes, by where ships are registered. That isn't who owns them. The Marshall Islands has figures of its own only from 2002, when the American fleet drops by a similar amount. The Isle of Man left the UK's figure in 1995; with it the four would now have 6%. The source of the figures changed in 2011.",
       "resources": [
         "largest-flags"
       ],
@@ -506,7 +506,7 @@
     {
       "name": "ship-types",
       "title": "Oil tankers were half the world's shipping capacity in 1980. Now they are just over a quarter",
-      "description": "Share of the world fleet's carrying capacity by kind of ship, in dead-weight tonnes. Bulk carriers, which move ore, coal and grain, have led every year since 2009. Container ships went from 2% to 15%. UNCTAD changed its source of figures in 2011, so part of the jump that year may be a change in counting.",
+      "description": "Share of the world fleet's carrying capacity by kind of ship, in dead-weight tonnes. Bulk carriers, which move ore, coal and grain, have led every year since 2009. Container ships went from 2% to 15%. UNCTAD changed its source of figures in 2011, so part of the fall in oil tankers and the rise in other ships that year may be a change in counting.",
       "resources": [
         "world-fleet"
       ],
